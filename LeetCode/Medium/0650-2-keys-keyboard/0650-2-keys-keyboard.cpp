@@ -18,7 +18,8 @@ public:
     int minSteps(int n) {
         if(isprime(n)){return n;}
         if(n <= 1){return 0;}
-        vector<int> dp(1001,0);
+        if(n > 1 && n <= 5){return n;}
+        vector<int> dp(n+1,0);
         for(int i = 0;i<=5;i++){dp[i] = i;}
         for(int i = 6;i<dp.size();i++){if(isprime(i)){dp[i] = i;}
             else{dp[i] = dp[gpd(i)] + (i/gpd(i));}
