@@ -21,7 +21,7 @@ public:
         vector<int> dp(1001,0);
         for(int i = 0;i<=5;i++){dp[i] = i;}
         for(int i = 6;i<dp.size();i++){if(isprime(i)){dp[i] = i;}
-            else{dp[i] = dp[gpd(i)] + 1 + ((i/gpd(i))-1);}
+            else{dp[i] = dp[gpd(i)] + (i/gpd(i));}
         }
         return dp[n];
     }
