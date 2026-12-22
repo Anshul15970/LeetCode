@@ -18,7 +18,7 @@ public:
     void solve(TreeNode* root,vector<vector<string>>& v,int n,int m,int i,int j,int h){
         if(!root || i >= m || j < 0 || j >= n){return;}
         v[i][j] = to_string(root->val);
-        if(i == h){return;}
+        if(i >= h){return;}
         solve(root->left,v,n,m,i+1,j-(1 << (h-i-1)),h);
         solve(root->right,v,n,m,i+1,j+(1 << (h-i-1)),h);
     }
