@@ -1,26 +1,53 @@
 class MagicDictionary {
 public:
-    unordered_map<string,int> mp;
+    struct Node{
+        Node* child[26];
+        bool isend;
+        Node(){
+            for(int i = 0;i<26;i++){
+                child[i] = NULL;
+            }
+            isend = false;
+        }
+    };
+    Node* root;
     MagicDictionary() {
-        
+        root = new Node();
     }
     
     void buildDict(vector<string> dictionary) {
-        for(string s : dictionary){mp[s] = 1;}
+        for(string &s : dictionary){
+            Node* curr = root;
+            for(char &c : s){
+                int idx = c-'a';
+                if(!curr->child[idx]){
+                    curr->child[idx] = new Node();
+                }
+                curr = curr->child[idx];
+            }
+            curr->isend = true;
+        }
     }
-    
-    bool search(string s) {
-        int n = s.length();
-        for(int i = 0;i<n;i++){
+
+    bool dfs(Node* curr,string &s,int i,int change){
+        if(!curr){return false;}
+        if(i == s.length()){return curr->isend && change == 1;}
+        int idx = s[i]-'a';
+        if(curr->child[idx]){
+            if(dfs(curr->child[idx],s,i+1,change)){return true;}
+        }
+        if(change == 0){
             for(int j = 0;j<26;j++){
-                if(char(j+'a') == s[i]){continue;}
-                char c = s[i];
-                s[i] = char(j+'a');
-                if(mp.count(s)){return true;}
-                s[i] = c;
+                if(j == idx){continue;}
+                if(curr->child[j]){
+                if(dfs(curr->child[j],s,i+1,1)){return true;}}
             }
         }
         return false;
+    }
+
+    bool search(string s) {
+        return dfs(root,s,0,0);
     }
 };
 
